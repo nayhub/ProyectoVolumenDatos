@@ -1,0 +1,12 @@
+Viajes (n): 3876044 | Rutas distintas (d): 36010
+
+Algoritmo       Teórica (B)  Real Python (B)  vs Exacta    Tiempo
+-----------------------------------------------------------------
+Exacta              288,080        3,492,940      1.00x      0.7s
+Tight-Sketch         18,432          362,957      0.10x     27.1s
+CMS                  18,432          340,315      0.10x    314.6s
+CMS-CU               18,432          321,499      0.09x    251.7s
+Tower Sketch         18,432          347,695      0.10x    281.3s
+
+Referencia: una matriz densa exacta 266 x 266 de contadores de 32 bits ocuparía 283,024 B (acceso O(1)).
+'vs Exacta' compara la memoria real en Python contra el Counter exacto.
