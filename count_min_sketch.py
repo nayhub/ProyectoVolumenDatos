@@ -40,8 +40,11 @@ class CountMinSketch:
         )
 
     def query(self, threshold: float) -> list[tuple[object, int]]:
-        return [
-            (k, est)
-            for k, est in self.tracked.items()
-            if est > threshold
-        ]
+        """Devuelve candidatos cuya estimación ACTUAL (reconsultada) supera el umbral."""
+        result = []
+        for k in list(self.tracked.keys()):
+            est = self.estimate(k)
+            self.tracked[k] = est
+            if est > threshold:
+                result.append((k, est))
+        return result

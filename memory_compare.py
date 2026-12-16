@@ -116,9 +116,14 @@ def print_report(n: int, distinct: int, max_pu: int, max_do: int, results: list[
 
 
 def main() -> None:
+    import argparse
     from data_utils import load_routes  # import aquí para poder reutilizar measure_all
 
-    routes = load_routes(PARQUET_PATH)
+    parser = argparse.ArgumentParser(description="Comparación de memoria (teórica vs real Python).")
+    parser.add_argument("--input", default=None, help="Parquet o CSV (default: PARQUET_PATH)")
+    args = parser.parse_args()
+
+    routes = load_routes(args.input or PARQUET_PATH)
     results = measure_all(routes)
     distinct = len(set(routes))
     max_pu = max(r[0] for r in routes)

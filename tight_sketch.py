@@ -55,8 +55,10 @@ class TightSketch:
         if random.random() < decay_prob:
             target.c -= 1
             if target.c == 0:
+                # Reemplazo: el nuevo item ocupa el bucket (llega con c=1, a=1).
                 target.k = key
                 target.c = 1
+                target.a = 1
 
     def estimate(self, key: object) -> int:
         for r in range(self.rows):

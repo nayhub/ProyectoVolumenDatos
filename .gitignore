@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+clusters_rutas.csv
+clusters_resumen.csv
+figuras/
+experimentos_resultados.csv

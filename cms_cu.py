@@ -59,6 +59,12 @@ class CountMinSketchCU:
         return min(self.grid[r][self._hash(r, key)] for r in range(self.rows))
 
     def query(self, threshold: float) -> list[tuple[object, int]]:
-        """Devuelve las claves rastreadas cuya estimación supera el umbral."""
-        return [(k, est) for k, est in self.tracked.items() if est > threshold]
+        """Devuelve candidatos cuya estimación ACTUAL (reconsultada) supera el umbral."""
+        result = []
+        for k in list(self.tracked.keys()):
+            est = self.estimate(k)
+            self.tracked[k] = est
+            if est > threshold:
+                result.append((k, est))
+        return result
 

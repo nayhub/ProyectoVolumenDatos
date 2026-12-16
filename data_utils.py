@@ -1,16 +1,27 @@
 from collections import Counter
+from pathlib import Path
+
 import pandas as pd
 import pyarrow.parquet as pq
 
 
-def load_routes(parquet_path: str) -> list[tuple[int, int]]:
-    table = pq.read_table(
-        parquet_path,
-        columns=["tpep_pickup_datetime", "PULocationID", "DOLocationID"],
-    )
-    df = table.to_pandas().dropna(
-        subset=["tpep_pickup_datetime", "PULocationID", "DOLocationID"]
-    )
+ROUTE_COLS = ["tpep_pickup_datetime", "PULocationID", "DOLocationID"]
+
+
+def load_routes(path: str) -> list[tuple[int, int]]:
+    """Carga rutas (PU, DO) desde un Parquet o CSV, ordenadas por tiempo de recojo."""
+    p = Path(path)
+    if p.suffix.lower() == ".csv":
+        df = pd.read_csv(p, usecols=lambda c: c in ROUTE_COLS)
+    else:
+        table = pq.read_table(str(p), columns=ROUTE_COLS)
+        df = table.to_pandas()
+
+    missing = [c for c in ROUTE_COLS if c not in df.columns]
+    if missing:
+        raise ValueError(f"Faltan columnas requeridas en {path}: {missing}")
+
+    df = df.dropna(subset=ROUTE_COLS)
     df["PULocationID"] = df["PULocationID"].astype(int)
     df["DOLocationID"] = df["DOLocationID"].astype(int)
     df = df.sort_values("tpep_pickup_datetime")
