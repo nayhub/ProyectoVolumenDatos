@@ -2,14 +2,16 @@ Viajes procesados: 3876044 | Rutas distintas: 36010
 Umbral (c > 1938.0) | Rutas frecuentes reales: 457
 Grilla Tight: 3 x 512 (1536 buckets)
 Torre: contadores de (8, 16, 32) bits, anchos [2048, 1024, 512]
+Memoria teórica: Tight 18432 B | Tower 6144 B (contadores) + 12288 B (claves candidatas) = 18432 B
 
 Algoritmo           Detect    TP    FP    FN     Prec   Recall       F1      ARE   Tiempo
 -----------------------------------------------------------------------------------------
-Tight-Sketch           386   386     0    71   1.0000   0.8446   0.9158   0.0839    30.0s
-Tower Sketch          3584   383  3201    74   0.1069   0.8381   0.1896   0.2252   550.9s
+Tight-Sketch           386   386     0    71   1.0000   0.8446   0.9158   0.0839    26.3s
+Tower Sketch          1536   274  1262   183   0.1784   0.5996   0.2750   0.2252   272.7s
 
 Comparación de conteos en Top 10 rutas reales:
   Upper East Side South (Manhattan) [237] -> Upper East Side North (Manhattan) [236]: Real=25848 | Tight=25848 | Tower=25848
+  Upper East Side North (Manhattan) [236] -> Upper East Side South (Manhattan) [237]: Real=21925 | Tight=21923 | Tower=21926
   Upper East Side South (Manhattan) [237] -> Upper East Side South (Manhattan) [237]: Real=16992 | Tight=16989 | Tower=16992
   Upper East Side North (Manhattan) [236] -> Upper East Side North (Manhattan) [236]: Real=15770 | Tight=15764 | Tower=15770
   Midtown Center (Manhattan) [161] -> Upper East Side South (Manhattan) [237]: Real=9678 | Tight=9676 | Tower=9679
