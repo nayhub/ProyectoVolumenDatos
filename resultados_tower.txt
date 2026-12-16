@@ -1,0 +1,20 @@
+Viajes procesados: 3876044 | Rutas distintas: 36010
+Umbral (c > 1938.0) | Rutas frecuentes reales: 457
+Grilla Tight: 3 x 512 (1536 buckets)
+Torre: contadores de (8, 16, 32) bits, anchos [2048, 1024, 512]
+
+Algoritmo           Detect    TP    FP    FN     Prec   Recall       F1      ARE   Tiempo
+-----------------------------------------------------------------------------------------
+Tight-Sketch           386   386     0    71   1.0000   0.8446   0.9158   0.0839    30.0s
+Tower Sketch          3584   383  3201    74   0.1069   0.8381   0.1896   0.2252   550.9s
+
+Comparación de conteos en Top 10 rutas reales:
+  Upper East Side South (Manhattan) [237] -> Upper East Side North (Manhattan) [236]: Real=25848 | Tight=25848 | Tower=25848
+  Upper East Side South (Manhattan) [237] -> Upper East Side South (Manhattan) [237]: Real=16992 | Tight=16989 | Tower=16992
+  Upper East Side North (Manhattan) [236] -> Upper East Side North (Manhattan) [236]: Real=15770 | Tight=15764 | Tower=15770
+  Midtown Center (Manhattan) [161] -> Upper East Side South (Manhattan) [237]: Real=9678 | Tight=9676 | Tower=9679
+  Upper East Side South (Manhattan) [237] -> Midtown Center (Manhattan) [161]: Real=9589 | Tight=9589 | Tower=9589
+  Upper West Side South (Manhattan) [239] -> Lincoln Square East (Manhattan) [142]: Real=8093 | Tight=8092 | Tower=8094
+  Upper East Side South (Manhattan) [237] -> Midtown East (Manhattan) [162]: Real=8071 | Tight=8070 | Tower=8072
+  Upper West Side South (Manhattan) [239] -> Upper West Side North (Manhattan) [238]: Real=7991 | Tight=7991 | Tower=7996
+  Lincoln Square East (Manhattan) [142] -> Upper West Side South (Manhattan) [239]: Real=7961 | Tight=7957 | Tower=7966

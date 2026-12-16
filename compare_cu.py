@@ -15,6 +15,18 @@ M_THRESHOLD = 10
 PHI = 0.0005
 SEED = 42
 
+# --- Contabilidad de memoria (teórica, en bits/bytes) ------------------------
+# Supuestos: clave de ruta = 32 bits (dos zonas de 16 bits), contador = 32 bits.
+KEY_BITS = 32
+COUNTER_BITS = 32
+SLOTS = ROWS * BUCKETS_PER_ROW
+# Tight-Sketch: cada bucket guarda clave + c + a.
+TIGHT_BYTES = SLOTS * (KEY_BITS + 2 * COUNTER_BITS) // 8
+# Sketches tipo CMS: la clave NO está en la grilla; se guarda aparte en `tracked`
+# (clave + estimación), con el mismo número de entradas que buckets de Tight.
+TRACKED_BYTES = SLOTS * (KEY_BITS + COUNTER_BITS) // 8
+CU_GRID_BYTES = ROWS * BUCKETS_PER_ROW * COUNTER_BITS // 8
+
 
 def main() -> None:
     random.seed(SEED)
@@ -35,7 +47,13 @@ def main() -> None:
     ts_metrics = evaluate(ts_pred, true_heavy, exact_counts, ts.estimate)
 
     t0 = time.perf_counter()
-    cu = CountMinSketchCU(rows=ROWS, buckets_per_row=BUCKETS_PER_ROW, seed=SEED)
+    cu = CountMinSketchCU(
+        rows=ROWS,
+        buckets_per_row=BUCKETS_PER_ROW,
+        seed=SEED,
+        # Mismo número de claves candidatas que Tight-Sketch (1 clave por bucket).
+        max_tracked=ROWS * BUCKETS_PER_ROW,
+    )
     for route in routes:
         cu.update(route)
     cu_time = time.perf_counter() - t0
@@ -44,7 +62,11 @@ def main() -> None:
 
     print(f"Viajes procesados: {total_trips} | Rutas distintas: {len(exact_counts)}")
     print(f"Umbral (c > {threshold:.1f}) | Rutas frecuentes reales: {len(true_heavy)}")
-    print(f"Grilla: {ROWS} x {BUCKETS_PER_ROW} ({ROWS * BUCKETS_PER_ROW} buckets)\n")
+    print(f"Grilla: {ROWS} x {BUCKETS_PER_ROW} ({ROWS * BUCKETS_PER_ROW} buckets / contadores)")
+    print(
+        f"Memoria teórica: Tight {TIGHT_BYTES} B | CMS-CU {CU_GRID_BYTES} B (contadores) "
+        f"+ {TRACKED_BYTES} B (claves candidatas) = {CU_GRID_BYTES + TRACKED_BYTES} B\n"
+    )
 
     header = (
         f"{'Algoritmo':<18} {'Detect':>7} {'TP':>5} {'FP':>5} {'FN':>5} "

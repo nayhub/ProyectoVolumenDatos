@@ -1,0 +1,20 @@
+Viajes procesados: 3876044 | Rutas distintas: 36010
+Umbral (c > 1938.0) | Rutas frecuentes reales: 457
+Grilla: 3 x 512 (1536 buckets)
+
+Algoritmo           Detect    TP    FP    FN     Prec   Recall       F1      ARE   Tiempo
+-----------------------------------------------------------------------------------------
+Tight-Sketch           386   386     0    71   1.0000   0.8446   0.9158   0.0839    28.5s
+CMS-CU                1536   337  1199   120   0.2194   0.7374   0.3382   0.2370   259.1s
+
+Comparación de conteos en Top 10 rutas reales:
+  Upper East Side South (Manhattan) [237] -> Upper East Side North (Manhattan) [236]: Real=25848 | Tight=25848 | CMS-CU=25850
+  Upper East Side North (Manhattan) [236] -> Upper East Side South (Manhattan) [237]: Real=21925 | Tight=21923 | CMS-CU=21930
+  Upper East Side South (Manhattan) [237] -> Upper East Side South (Manhattan) [237]: Real=16992 | Tight=16989 | CMS-CU=16997
+  Upper East Side North (Manhattan) [236] -> Upper East Side North (Manhattan) [236]: Real=15770 | Tight=15764 | CMS-CU=15771
+  Midtown Center (Manhattan) [161] -> Upper East Side South (Manhattan) [237]: Real=9678 | Tight=9676 | CMS-CU=9683
+  Upper East Side South (Manhattan) [237] -> Midtown Center (Manhattan) [161]: Real=9589 | Tight=9589 | CMS-CU=9594
+  Upper West Side South (Manhattan) [239] -> Lincoln Square East (Manhattan) [142]: Real=8093 | Tight=8092 | CMS-CU=8101
+  Upper East Side South (Manhattan) [237] -> Midtown East (Manhattan) [162]: Real=8071 | Tight=8070 | CMS-CU=8076
+  Upper West Side South (Manhattan) [239] -> Upper West Side North (Manhattan) [238]: Real=7991 | Tight=7991 | CMS-CU=7999
+  Lincoln Square East (Manhattan) [142] -> Upper West Side South (Manhattan) [239]: Real=7961 | Tight=7957 | CMS-CU=7972
