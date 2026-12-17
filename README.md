@@ -129,6 +129,28 @@ Genera: `f1_vs_buckets.png`, `are_vs_buckets.png`, `time_sec_vs_buckets.png`, `f
 - CountSketch usa mediana de estimadores con signo (puede subestimar); CMS/CMS-CU/Tower no subestiman; Tight-Sketch no sobreestima (según su diseño).
 - Limitaciones: evaluación sobre 1 mes (sept. 2026) de taxis amarillos, ruta definida por zona TLC (no coordenadas), implementación en Python (sobrecosto de objetos respecto a memoria teórica).
 
+## Resultados obtenidos (dataset real)
+
+Se ejecutaron los experimentos sobre `yellow_tripdata_2026-09.parquet` (NYC TLC, taxis amarillos, septiembre 2026). El archivo Parquet no se incluye en el repositorio por su tamaño.
+
+Comparación principal (`compare_all.py`, grilla 3x512, `phi=0.0005`):
+- Viajes procesados: 3.876.044
+- Rutas distintas: 36.010
+- Heavy hitters reales: 457
+
+Resultados (F1 / Precisión / Recall / ARE / Tiempo):
+- Tight-Sketch: 0.9158 / 1.0000 / 0.8446 / 0.0843 / 20.4 s
+- CMS-CU: 0.3382 / 0.2194 / 0.7374 / 0.2370 / 240.0 s
+- TowerSketch: 0.2750 / 0.1784 / 0.5996 / 0.2252 / 282.0 s
+- Count-Min: 0.2097 / 0.1361 / 0.4573 / 1.5887 / 291.6 s
+- CountSketch: 0.1786 / 0.1159 / 0.3895 / 0.5303 / 382.4 s
+
+Comparación de memoria (`memory_compare.py`, mismo dataset): la solución exacta ocupó 3.781.020 B reales en Python (288.080 B teóricos), mientras que los sketches se mantuvieron entre 333.787 B y 375.301 B reales (18.432 B teóricos). Se compararon Exacta, Tight-Sketch, CMS, CMS-CU, CountSketch y TowerSketch.
+
+Barrido experimental (`run_experiments.py`): se generó `experimentos_resultados.csv` con 90 filas (buckets 128/256/512, phi 0.0005/0.001, semillas 42/43/44, 5 algoritmos). Las figuras se generaron en `figuras/` con `plot_results.py` (`f1_vs_buckets.png`, `are_vs_buckets.png`, `time_sec_vs_buckets.png`, `f1_boxplot.png`, `are_boxplot.png`, `f1_por_phi.png`).
+
+Integración Capa 1 + Capa 2 (`integrate_layers.py`, `min_trips=30`, `phi=0.0005`): 7.967 rutas analizadas para clustering; K-Means seleccionó `k=2` (silhouette 0.3095). De los 457 heavy hitters reales, 434 quedaron en el clúster 0 (rutas urbanas cortas/frecuentes) y 23 en el clúster 1 (rutas más largas/costosas, incluyendo traslados asociados a aeropuertos). Salidas: `clusters_integrado.csv` y `clusters_integrado_resumen.csv`.
+
 ## Referencias
 
 - Li, W., & Patras, P. (2025). *Tight-Sketch: Efficient Sketching for Heavy Item-Oriented Data Stream Mining With Memory Constraints*. IEEE Trans. on Computers.
