@@ -3,8 +3,9 @@ import random
 import sys
 import time
 
-from count_min_sketch import CountMinSketch
 from cms_cu import CountMinSketchCU
+from count_min_sketch import CountMinSketch
+from count_sketch import CountSketch
 from tight_sketch import TightSketch
 from tower_sketch import TowerSketch
 
@@ -56,7 +57,7 @@ def theoretical_bytes(name: str, sketch, distinct: int) -> int:
         return SLOTS * (KEY_BITS + 2 * COUNTER_BITS) // 8   # k + c + a
     if name == "Tower Sketch":
         return sketch.memory_bits() // 8 + tracked_bytes
-    # CMS y CMS-CU
+    # CMS, CMS-CU y CountSketch (misma forma: grilla + candidatos tracked)
     return ROWS * BUCKETS_PER_ROW * COUNTER_BITS // 8 + tracked_bytes
 
 
@@ -79,6 +80,7 @@ def measure_all(routes: list) -> list[dict]:
         ("Tight-Sketch", lambda: TightSketch(ROWS, BUCKETS_PER_ROW, M_THRESHOLD, SEED)),
         ("CMS", lambda: CountMinSketch(ROWS, BUCKETS_PER_ROW, SEED)),
         ("CMS-CU", lambda: CountMinSketchCU(ROWS, BUCKETS_PER_ROW, SEED, max_tracked=SLOTS)),
+        ("CountSketch", lambda: CountSketch(ROWS, BUCKETS_PER_ROW, SEED)),
         ("Tower Sketch", lambda: TowerSketch(BUCKETS_PER_ROW, TOWER_ROW_BITS,
                                              base_bits=COUNTER_BITS, seed=SEED,
                                              max_tracked=SLOTS)),
