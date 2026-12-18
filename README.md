@@ -13,7 +13,7 @@ Proyecto semestral (Tópicos en Manejo de Grandes Volúmenes de Datos) para dete
 - `count_sketch.py` — CountSketch (mediana, estimador insesgado).
 - `tower_sketch.py` — Tower Sketch (contadores de distinto tamaño por fila).
 - `data_utils.py` — carga de rutas (Parquet/CSV), nombres de zonas y métricas (Precision/Recall/F1/ARE).
-- `compare.py` / `compare_cu.py` / `compare_tower.py` — comparaciones puntuales.
+- `compare.py` / `compare_cu.py` / `compare_tower.py` / `compare_cs.py` — comparaciones puntuales.
 - `compare_all.py` — comparación unificada de todos los sketches (mismo criterio de consulta).
 - `run_experiments.py` — barrido de `buckets/phi/seed` que exporta CSV para tablas/gráficas del informe.
 - `plot_results.py` — genera figuras PNG desde el CSV del barrido.
